@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Panel | MI CRICKET SPORTS SHOP</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/responsive.css">
+<style>
+  .mics-admin-header { background: var(--navy); color: var(--gold); padding: 16px 20px; display:flex; justify-content:space-between; align-items:center; }
+  .mics-admin-tabs { display:flex; gap:6px; background:var(--gold); padding:10px; flex-wrap:wrap; }
+  .mics-admin-tab-btn { background:transparent; border:2px solid var(--navy); color:var(--navy); padding:8px 16px; border-radius:6px; cursor:pointer; font-weight:bold; }
+  .mics-admin-tab-btn.active { background:var(--navy); color:var(--gold); }
+  .mics-admin-tab-panel { display:none; padding:20px; }
+</style>
+</head>
+<body class="mics-page">
+
+<!-- ============ ADMIN LOGIN GATE ============ -->
+<div id="mics-admin-login-screen" style="display:none;">
+  <div class="mics-container" style="max-width:420px;">
+    <div class="mics-panel">
+      <h1 style="color:var(--navy); margin-top:0; text-align:center;">Admin Login</h1>
+      <p style="text-align:center; color:#777; font-size:13px;">Separate from customer accounts.</p>
+      <form id="mics-admin-login-form" class="mics-form">
+        <label>Username</label>
+        <input type="text" id="mics-admin-username" required>
+        <label>Password</label>
+        <input type="password" id="mics-admin-password" required>
+        <div class="mics-form-error" id="mics-admin-login-error"></div>
+        <button type="submit" class="mics-btn mics-btn-navy" style="width:100%; margin-top:14px;">LOGIN AS ADMIN</button>
+      </form>
+      <p style="text-align:center; font-size:12px; color:#999; margin-top:14px;">
+        Default demo login: username <code>admin</code>, password set via <code>create_admin.py</code>.
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- ============ ADMIN PANEL ============ -->
+<div id="mics-admin-panel" style="display:none;">
+  <div class="mics-admin-header">
+    <h1 style="margin:0; font-size:20px;">MI CRICKET SPORTS SHOP — Admin</h1>
+    <button id="mics-admin-logout-btn" class="mics-btn mics-btn-outline">LOGOUT</button>
+  </div>
+
+  <div class="mics-admin-tabs">
+    <button class="mics-admin-tab-btn active" data-tab="dashboard">Dashboard</button>
+    <button class="mics-admin-tab-btn" data-tab="products">Products</button>
+    <button class="mics-admin-tab-btn" data-tab="orders">Orders</button>
+    <button class="mics-admin-tab-btn" data-tab="users">Users</button>
+    <button class="mics-admin-tab-btn" data-tab="reviews">Reviews</button>
+  </div>
+
+  <div class="mics-container">
+
+    <!-- Dashboard -->
+    <div class="mics-admin-tab-panel" id="mics-tab-dashboard" style="display:block;">
+      <h2 style="color:var(--navy);">View Statistics</h2>
+      <div id="mics-dashboard-stats"><div class="mics-spinner"></div></div>
+    </div>
+
+    <!-- Products -->
+    <div class="mics-admin-tab-panel" id="mics-tab-products">
+      <div class="mics-flex" style="justify-content:space-between; align-items:center;">
+        <h2 style="color:var(--navy);">Manage Products</h2>
+        <button class="mics-btn mics-btn-navy" id="mics-new-product-btn">+ ADD NEW PRODUCT</button>
+      </div>
+
+      <div class="mics-panel" id="mics-product-form-panel" style="display:none; margin-bottom:20px;">
+        <h3 id="mics-product-form-title" style="color:#222; margin-top:0;">Add New Product</h3>
+        <form id="mics-product-form" class="mics-form">
+          <div class="mics-flex">
+            <div style="flex:2;"><label>Product Name</label><input type="text" id="mics-product-name" required></div>
+            <div style="flex:1;"><label>Brand</label><input type="text" id="mics-product-brand"></div>
+          </div>
+          <label>Description</label>
+          <textarea id="mics-product-description" rows="2"></textarea>
+          <div class="mics-flex">
+            <div style="flex:1;"><label>Category</label><select id="mics-product-category"></select></div>
+            <div style="flex:1;"><label>Price (₹)</label><input type="number" id="mics-product-price" required></div>
+            <div style="flex:1;"><label>MRP (₹)</label><input type="number" id="mics-product-mrp" required></div>
+          </div>
+          <div class="mics-flex">
+            <div style="flex:1;"><label>Discount %</label><input type="number" id="mics-product-discount" value="0"></div>
+            <div style="flex:1;"><label>Stock Qty</label><input type="number" id="mics-product-stock" value="25"></div>
+          </div>
+          <label>Image filename (e.g. bat1.jpg, must exist in /images) OR upload below</label>
+          <input type="text" id="mics-product-image-file" placeholder="bat1.jpg">
+          <label>Upload Product Image</label>
+          <input type="file" id="mics-product-image-input" accept="image/*">
+          <div class="mics-flex" style="margin-top:10px;">
+            <label style="font-weight:normal;"><input type="checkbox" id="mics-product-featured"> Featured</label>
+            <label style="font-weight:normal;"><input type="checkbox" id="mics-product-new"> New Arrival</label>
+            <label style="font-weight:normal;"><input type="checkbox" id="mics-product-trending"> Trending</label>
+            <label style="font-weight:normal;"><input type="checkbox" id="mics-product-bestseller"> Best Seller</label>
+          </div>
+          <div class="mics-form-error" id="mics-product-error"></div>
+          <div class="mics-flex" style="margin-top:14px;">
+            <button type="submit" class="mics-btn mics-btn-navy">SAVE PRODUCT</button>
+            <button type="button" class="mics-btn mics-btn-outline" id="mics-cancel-product-btn">CANCEL</button>
+          </div>
+        </form>
+      </div>
+
+      <div id="mics-products-list"><div class="mics-spinner"></div></div>
+    </div>
+
+    <!-- Orders -->
+    <div class="mics-admin-tab-panel" id="mics-tab-orders">
+      <h2 style="color:var(--navy);">Manage Orders</h2>
+      <div class="mics-flex">
+        <input type="text" id="mics-order-search-input" placeholder="Search by order number or customer email" style="flex:1;">
+        <button class="mics-btn mics-btn-navy" id="mics-order-search-btn">SEARCH</button>
+      </div>
+      <div id="mics-orders-list" style="margin-top:16px;"><div class="mics-spinner"></div></div>
+    </div>
+
+    <!-- Users -->
+    <div class="mics-admin-tab-panel" id="mics-tab-users">
+      <h2 style="color:var(--navy);">Manage Users</h2>
+      <div id="mics-users-list"><div class="mics-spinner"></div></div>
+    </div>
+
+    <!-- Reviews -->
+    <div class="mics-admin-tab-panel" id="mics-tab-reviews">
+      <h2 style="color:var(--navy);">Manage Reviews</h2>
+      <div id="mics-reviews-list"><div class="mics-spinner"></div></div>
+    </div>
+
+  </div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

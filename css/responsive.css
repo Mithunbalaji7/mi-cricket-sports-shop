@@ -1,0 +1,27 @@
+/* =====================================================================
+   responsive.css
+   ---------------
+   Responsive breakpoints for the new pages (mobile nav, tables, grid).
+   Kept separate from style.css so layout rules and responsive rules
+   don't mix in one file.
+   ===================================================================== */
+
+@media (max-width: 700px) {
+  .mics-table { display: block; overflow-x: auto; white-space: nowrap; }
+  ul.mics-topnav { flex-direction: column; }
+  .mics-container { padding: 12px; }
+  .mics-header h1 { font-size: 20px; }
+  .mics-grid { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+  .mics-flex { flex-direction: column; }
+  .mics-panel { padding: 14px; }
+  .mics-btn { width: 100%; text-align: center; margin-bottom: 6px; }
+  .mics-countdown { flex-wrap: wrap; }
+  #mics-back-to-top { bottom: 16px; left: 16px; width: 38px; height: 38px; }
+}
+
+@media (max-width: 480px) {
+  .mics-product-card img { height: 110px; }
+  .mics-price { font-size: 15px; }
+  .mics-cart-row { flex-direction: column; align-items: flex-start; }
+  .mics-cart-row img { width: 90px; height: 90px; }
+}

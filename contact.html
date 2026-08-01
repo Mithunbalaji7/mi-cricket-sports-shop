@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us | MI CRICKET SPORTS SHOP</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body class="mics-page" data-nav-active="contact">
+
+<div id="mics-header-mount"></div>
+
+<div class="mics-container" style="max-width:600px;">
+  <div class="mics-panel">
+    <h1 style="color:var(--navy); margin-top:0;">Contact Us</h1>
+    <p style="color:#555;">Have a question about an order or a product? Send us a message.</p>
+    <form id="mics-contact-form" class="mics-form">
+      <label>Name</label>
+      <input type="text" id="mics-contact-name" required>
+      <label>Email</label>
+      <input type="email" id="mics-contact-email" required>
+      <label>Subject</label>
+      <input type="text" id="mics-contact-subject">
+      <label>Message</label>
+      <textarea id="mics-contact-message" rows="4" required></textarea>
+      <div class="mics-form-error" id="mics-contact-error"></div>
+      <button type="submit" class="mics-btn mics-btn-navy" style="margin-top:14px;">SEND MESSAGE</button>
+    </form>
+    <hr style="margin:20px 0;">
+    <p><b>Proprietor:</b> Mithun Balaji R M<br>
+       <b>Email:</b> mithunbalaji0763@gmail.com<br>
+       <b>Contact:</b> +91 9941113387</p>
+  </div>
+</div>
+
+<div id="mics-footer-mount"></div>
+
+<script src="js/api.js"></script>
+<script src="js/main.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  document.getElementById("mics-contact-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const errorEl = document.getElementById("mics-contact-error");
+    errorEl.textContent = "";
+    try {
+      await micsSubmitContact({
+        name: document.getElementById("mics-contact-name").value.trim(),
+        email: document.getElementById("mics-contact-email").value.trim(),
+        subject: document.getElementById("mics-contact-subject").value.trim(),
+        message: document.getElementById("mics-contact-message").value.trim(),
+      });
+      micsToast("Message sent! We'll get back to you soon.", "success");
+      e.target.reset();
+    } catch (err) {
+      errorEl.textContent = err.message;
+    }
+  });
+});
+</script>
+</body>
+</html>

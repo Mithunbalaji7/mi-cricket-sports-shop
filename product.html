@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Product Details | MI CRICKET SPORTS SHOP</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/responsive.css">
+<style>
+  .mics-gallery-main { width:100%; max-width:380px; height:380px; object-fit:contain; border:1px solid #ddd; border-radius:8px; cursor:zoom-in; background:#fff; }
+  .mics-gallery-thumbs { display:flex; gap:8px; margin-top:10px; }
+  .mics-gallery-thumbs img { width:60px; height:60px; object-fit:contain; border:1px solid #ccc; border-radius:6px; cursor:pointer; background:#fff; }
+  .mics-zoom-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.85); z-index:6000; align-items:center; justify-content:center; }
+  .mics-zoom-overlay img { max-width:90%; max-height:90%; }
+  .mics-qty-control { display:flex; align-items:center; gap:10px; margin:14px 0; }
+  .mics-qty-control button { width:34px; height:34px; font-size:18px; border:1px solid var(--navy); background:white; color:var(--navy); border-radius:4px; cursor:pointer; }
+  .mics-star-input span { font-size:24px; cursor:pointer; color:#ccc; }
+  .mics-star-input span.active { color:#f5a623; }
+</style>
+</head>
+<body class="mics-page" data-nav-active="shop">
+
+<div id="mics-header-mount"></div>
+
+<div class="mics-container">
+  <div class="mics-breadcrumb" id="mics-breadcrumb"><a href="shop.html">Shop</a> &raquo; Product</div>
+
+  <div class="mics-flex" id="mics-product-detail"><div class="mics-spinner"></div></div>
+
+  <hr style="margin:30px 0;">
+
+  <section>
+    <h2 style="color:var(--navy);">Related Products</h2>
+    <div class="mics-grid" id="mics-related-grid"></div>
+  </section>
+
+  <hr style="margin:30px 0;">
+
+  <section>
+    <h2 style="color:var(--navy);">Ratings & Reviews</h2>
+    <div class="mics-panel" style="margin-bottom:16px;">
+      <h3 style="margin-top:0; color:#222;">Write a Review</h3>
+      <div class="mics-star-input" id="mics-star-input">
+        <span data-val="1">★</span><span data-val="2">★</span><span data-val="3">★</span><span data-val="4">★</span><span data-val="5">★</span>
+      </div>
+      <div class="mics-form">
+        <input type="text" id="mics-review-title" placeholder="Review title (optional)">
+        <textarea id="mics-review-comment" rows="3" placeholder="Share your experience with this product..."></textarea>
+        <div class="mics-form-error" id="mics-review-error"></div>
+        <button class="mics-btn mics-btn-navy" id="mics-submit-review" style="margin-top:10px;">SUBMIT REVIEW</button>
+      </div>
+    </div>
+    <div id="mics-reviews-list"></div>
+  </section>
+</div>
+
+<div class="mics-zoom-overlay" id="mics-zoom-overlay">
+  <img id="mics-zoom-img" src="" alt="Zoomed product image">
+</div>
+
+<div id="mics-footer-mount"></div>
+
+<script src="js/api.js"></script>
+<script src="js/main.js"></script>
+<script src="js/product.js"></script>
+</body>
+</html>

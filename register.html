@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Register | MI CRICKET SPORTS SHOP</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body class="mics-page">
+
+<div id="mics-header-mount"></div>
+
+<div class="mics-container" style="max-width:460px;">
+  <div class="mics-panel">
+    <h1 style="color:var(--navy); margin-top:0; text-align:center;">Create Account</h1>
+    <form id="mics-register-form" class="mics-form">
+      <div class="mics-flex">
+        <div style="flex:1;"><label>First Name</label><input type="text" id="mics-register-firstname" required></div>
+        <div style="flex:1;"><label>Last Name</label><input type="text" id="mics-register-lastname"></div>
+      </div>
+      <label>Email</label>
+      <input type="email" id="mics-register-email" required>
+      <label>Phone</label>
+      <input type="text" id="mics-register-phone">
+      <label>Password</label>
+      <input type="password" id="mics-register-password" required minlength="6">
+      <label>Confirm Password</label>
+      <input type="password" id="mics-register-confirm" required minlength="6">
+      <div class="mics-form-error" id="mics-register-error"></div>
+      <button type="submit" class="mics-btn mics-btn-navy" style="width:100%; margin-top:14px;">CREATE ACCOUNT</button>
+    </form>
+    <p style="text-align:center; margin-top:14px;">Already have an account? <a href="login.html">Login</a></p>
+  </div>
+</div>
+
+<div id="mics-footer-mount"></div>
+
+<script src="js/api.js"></script>
+<script src="js/main.js"></script>
+<script src="js/auth.js"></script>
+</body>
+</html>

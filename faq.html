@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FAQ | MI CRICKET SPORTS SHOP</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body class="mics-page">
+
+<div id="mics-header-mount"></div>
+
+<div class="mics-container" style="max-width:800px;">
+  <div class="mics-panel">
+    <h1 style="color:var(--navy); margin-top:0;">Frequently Asked Questions</h1>
+
+    <div class="mics-faq-item">
+      <button class="mics-faq-q" type="button">Is this a real payment gateway? ▾</button>
+      <div class="mics-faq-a" style="display:none;">No. UPI, Card and Cash on Delivery are all simulated for demo purposes. No real money is ever charged, and no real card details are transmitted anywhere.</div>
+    </div>
+    <div class="mics-faq-item">
+      <button class="mics-faq-q" type="button">How do I create an account? ▾</button>
+      <div class="mics-faq-a" style="display:none;">Click "Register" from the Login page and fill in your name, email and a password (minimum 6 characters).</div>
+    </div>
+    <div class="mics-faq-item">
+      <button class="mics-faq-q" type="button">I forgot my password — what now? ▾</button>
+      <div class="mics-faq-a" style="display:none;">On the Login page, click "Forgot password?", enter your email, and a demo reset token will be shown on-screen (in a real store this would be emailed).</div>
+    </div>
+    <div class="mics-faq-item">
+      <button class="mics-faq-q" type="button">Can I add items to my cart without logging in? ▾</button>
+      <div class="mics-faq-a" style="display:none;">Yes — guest carts are supported. Once you log in or register, any items already in your guest cart are automatically merged into your account.</div>
+    </div>
+    <div class="mics-faq-item">
+      <button class="mics-faq-q" type="button">How do I track my order? ▾</button>
+      <div class="mics-faq-a" style="display:none;">Go to Profile → Order History, then click "Track Order" on any order to see its dummy shipment timeline.</div>
+    </div>
+    <div class="mics-faq-item">
+      <button class="mics-faq-q" type="button">Where do I get an invoice? ▾</button>
+      <div class="mics-faq-a" style="display:none;">Click "View Invoice" on any order in your Order History. You can print it directly from there.</div>
+    </div>
+    <div class="mics-faq-item">
+      <button class="mics-faq-q" type="button">Do coupon codes really work? ▾</button>
+      <div class="mics-faq-a" style="display:none;">Yes, within the demo store — try MICRICKET10, WELCOME5, or BIGHIT20 at checkout.</div>
+    </div>
+    <div class="mics-faq-item">
+      <button class="mics-faq-q" type="button">How do I leave a product review? ▾</button>
+      <div class="mics-faq-a" style="display:none;">Open any product page, scroll to "Ratings & Reviews", pick a star rating and submit your comment. You must be logged in.</div>
+    </div>
+  </div>
+</div>
+
+<div id="mics-footer-mount"></div>
+
+<script src="js/api.js"></script>
+<script src="js/main.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  document.querySelectorAll(".mics-faq-q").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const answer = btn.nextElementSibling;
+      answer.style.display = answer.style.display === "block" ? "none" : "block";
+    });
+  });
+});
+</script>
+</body>
+</html>

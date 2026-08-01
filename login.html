@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login | MI CRICKET SPORTS SHOP</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body class="mics-page">
+
+<div id="mics-header-mount"></div>
+
+<div class="mics-container" style="max-width:460px;">
+
+  <div class="mics-panel" id="mics-login-box">
+    <h1 style="color:var(--navy); margin-top:0; text-align:center;">Login</h1>
+    <form id="mics-login-form" class="mics-form">
+      <label>Email</label>
+      <input type="email" id="mics-login-email" required>
+      <label>Password</label>
+      <input type="password" id="mics-login-password" required>
+      <div class="mics-form-error" id="mics-login-error"></div>
+      <button type="submit" class="mics-btn mics-btn-navy" style="width:100%; margin-top:14px;">LOGIN</button>
+    </form>
+    <p style="text-align:center; margin-top:14px;"><a href="#" id="mics-forgot-link">Forgot password?</a></p>
+    <p style="text-align:center;">New here? <a href="register.html">Create an account</a></p>
+  </div>
+
+  <div class="mics-panel" id="mics-forgot-box" style="display:none;">
+    <h2 style="color:var(--navy); margin-top:0; text-align:center;">Forgot Password</h2>
+    <form id="mics-forgot-form" class="mics-form">
+      <label>Enter your account email</label>
+      <input type="email" id="mics-forgot-email" required>
+      <div class="mics-form-error" id="mics-forgot-error"></div>
+      <button type="submit" class="mics-btn mics-btn-navy" style="width:100%; margin-top:14px;">SEND RESET TOKEN</button>
+    </form>
+    <div id="mics-forgot-result"></div>
+
+    <div id="mics-reset-box" style="display:none; margin-top:16px;">
+      <h3 style="color:#222;">Reset Password</h3>
+      <form id="mics-reset-form" class="mics-form">
+        <label>Reset Token</label>
+        <input type="text" id="mics-reset-token" required>
+        <label>New Password</label>
+        <input type="password" id="mics-reset-password" required minlength="6">
+        <div class="mics-form-error" id="mics-reset-error"></div>
+        <button type="submit" class="mics-btn mics-btn-navy" style="width:100%; margin-top:14px;">RESET PASSWORD</button>
+      </form>
+    </div>
+
+    <p style="text-align:center; margin-top:14px;"><a href="#" id="mics-back-to-login">Back to Login</a></p>
+  </div>
+
+</div>
+
+<div id="mics-footer-mount"></div>
+
+<script src="js/api.js"></script>
+<script src="js/main.js"></script>
+<script src="js/auth.js"></script>
+</body>
+</html>

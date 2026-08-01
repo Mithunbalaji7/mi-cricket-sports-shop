@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Cart | MI CRICKET SPORTS SHOP</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/responsive.css">
+<style>
+  .mics-cart-row { display:flex; align-items:center; gap:14px; padding:14px 0; border-bottom:1px solid #eee; }
+  .mics-cart-row img { width:70px; height:70px; object-fit:contain; }
+  .mics-cart-row .mics-qty-control { margin:0; }
+  .mics-cart-row .mics-qty-control button { width:28px; height:28px; font-size:15px; }
+</style>
+</head>
+<body class="mics-page" data-nav-active="cart">
+
+<div id="mics-header-mount"></div>
+
+<div class="mics-container mics-flex" style="align-items:flex-start;">
+  <div class="mics-panel" style="flex:2; min-width:300px;">
+    <h1 style="color:var(--navy); margin-top:0;">Your Cart</h1>
+    <div id="mics-cart-items"><div class="mics-spinner"></div></div>
+
+    <h2 style="color:var(--navy); margin-top:30px;">Saved For Later</h2>
+    <div id="mics-saved-items"><p style="color:#777;">Nothing saved for later.</p></div>
+  </div>
+
+  <div class="mics-panel" style="flex:1; min-width:260px;">
+    <h2 style="color:var(--navy); margin-top:0;">Cart Summary</h2>
+    <p>Items: <b id="mics-summary-count">0</b></p>
+    <p>Subtotal: <b id="mics-summary-subtotal">₹0</b></p>
+    <a href="checkout.html" class="mics-btn mics-btn-navy" style="width:100%; text-align:center; margin-top:10px;">PROCEED TO CHECKOUT</a>
+    <a href="shop.html" class="mics-btn mics-btn-outline" style="width:100%; text-align:center; margin-top:10px;">CONTINUE SHOPPING</a>
+  </div>
+</div>
+
+<div id="mics-footer-mount"></div>
+
+<script src="js/api.js"></script>
+<script src="js/main.js"></script>
+<script src="js/cart.js"></script>
+</body>
+</html>

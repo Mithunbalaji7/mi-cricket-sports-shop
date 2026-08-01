@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shop | MI CRICKET SPORTS SHOP</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body class="mics-page" data-nav-active="shop">
+
+<div id="mics-header-mount"></div>
+
+<div class="mics-container">
+  <div class="mics-breadcrumb"><a href="index.html">Home</a> &raquo; Shop</div>
+  <h1 style="color:var(--navy);" id="search">All Products</h1>
+
+  <div class="mics-panel" style="margin-bottom:20px;">
+    <div class="mics-flex" style="align-items:end;">
+      <div style="flex:2; min-width:200px;">
+        <label style="font-weight:bold; color:#222;">Search</label>
+        <input type="text" id="mics-search-input" placeholder="Search bats, balls, gloves...">
+      </div>
+      <div style="min-width:160px;">
+        <label style="font-weight:bold; color:#222;">Category</label>
+        <select id="mics-category-select"><option value="">All Categories</option></select>
+      </div>
+      <div style="min-width:150px;">
+        <label style="font-weight:bold; color:#222;">Min Price</label>
+        <input type="number" id="mics-min-price" placeholder="0">
+      </div>
+      <div style="min-width:150px;">
+        <label style="font-weight:bold; color:#222;">Max Price</label>
+        <input type="number" id="mics-max-price" placeholder="20000">
+      </div>
+      <div style="min-width:170px;">
+        <label style="font-weight:bold; color:#222;">Sort By</label>
+        <select id="mics-sort-select">
+          <option value="newest">Newest</option>
+          <option value="price_low">Price: Low to High</option>
+          <option value="price_high">Price: High to Low</option>
+          <option value="rating">Top Rated</option>
+          <option value="discount">Best Discount</option>
+          <option value="name">Name (A-Z)</option>
+        </select>
+      </div>
+      <div>
+        <button class="mics-btn mics-btn-navy" id="mics-apply-filters">APPLY</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="mics-grid" id="mics-catalog-grid"><div class="mics-spinner"></div></div>
+  <div class="mics-pagination" id="mics-pagination"></div>
+
+  <hr style="margin:30px 0;">
+
+  <section>
+    <h2 style="color:var(--navy);">Recommended For You</h2>
+    <div class="mics-grid" id="mics-recommended-grid"><div class="mics-spinner"></div></div>
+  </section>
+
+  <section>
+    <h2 style="color:var(--navy);">Recently Viewed</h2>
+    <div class="mics-grid" id="mics-recent-grid"></div>
+    <p id="mics-recent-empty" style="color:#777; display:none;">You haven't viewed any products yet.</p>
+  </section>
+</div>
+
+<div id="mics-footer-mount"></div>
+
+<script src="js/api.js"></script>
+<script src="js/main.js"></script>
+<script src="js/shop.js"></script>
+</body>
+</html>

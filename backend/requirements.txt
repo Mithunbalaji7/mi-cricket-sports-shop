@@ -1,0 +1,5 @@
+# Only ONE third-party dependency: the official MySQL driver.
+# Everything else (HTTP server, sessions, password hashing, JSON) is
+# built entirely on the Python standard library -- no Flask/Django/
+# other web framework is used anywhere in this project.
+mysql-connector-python>=8.0.33

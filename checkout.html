@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout | MI CRICKET SPORTS SHOP</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body class="mics-page" data-nav-active="cart">
+
+<div id="mics-header-mount"></div>
+
+<div class="mics-container mics-flex" style="align-items:flex-start;">
+
+  <div class="mics-panel" style="flex:2; min-width:300px;">
+    <h1 style="color:var(--navy); margin-top:0;">Checkout</h1>
+
+    <h3 style="color:#222;">Shipping Address</h3>
+    <form id="mics-checkout-form" class="mics-form">
+      <label>Full Name</label>
+      <input type="text" id="mics-ship-name" required>
+      <label>Phone Number</label>
+      <input type="text" id="mics-ship-phone" required>
+      <label>Address</label>
+      <textarea id="mics-ship-address" rows="2" required></textarea>
+      <div class="mics-flex">
+        <div style="flex:1;"><label>City</label><input type="text" id="mics-ship-city" required></div>
+        <div style="flex:1;"><label>State</label><input type="text" id="mics-ship-state" required></div>
+        <div style="flex:1;"><label>Pincode</label><input type="text" id="mics-ship-pincode" required></div>
+      </div>
+      <div class="mics-form-error" id="mics-shipping-error"></div>
+      <button type="submit" class="mics-btn mics-btn-navy" style="margin-top:14px;">CONTINUE TO PAYMENT</button>
+    </form>
+  </div>
+
+  <div class="mics-panel" style="flex:1; min-width:280px;">
+    <h2 style="color:var(--navy); margin-top:0;">Order Summary</h2>
+    <div id="mics-order-summary"><div class="mics-spinner"></div></div>
+
+    <h3 style="color:#222; margin-top:20px;">Have a Coupon?</h3>
+    <div class="mics-flex">
+      <input type="text" id="mics-coupon-input" placeholder="e.g. MICRICKET10" style="flex:1;">
+      <button class="mics-btn mics-btn-outline" id="mics-apply-coupon" type="button">APPLY</button>
+    </div>
+    <div class="mics-form-error" id="mics-coupon-error"></div>
+  </div>
+
+</div>
+
+<div id="mics-footer-mount"></div>
+
+<script src="js/api.js"></script>
+<script src="js/main.js"></script>
+<script src="js/checkout.js"></script>
+</body>
+</html>

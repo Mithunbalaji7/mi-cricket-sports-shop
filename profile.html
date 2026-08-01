@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Profile | MI CRICKET SPORTS SHOP</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body class="mics-page" data-nav-active="profile">
+
+<div id="mics-header-mount"></div>
+
+<div class="mics-container mics-flex" style="align-items:flex-start;">
+
+  <div class="mics-panel" style="flex:2; min-width:300px;">
+    <h1 style="color:var(--navy); margin-top:0;">My Profile</h1>
+    <form id="mics-profile-form" class="mics-form">
+      <div class="mics-flex">
+        <div style="flex:1;"><label>First Name</label><input type="text" id="mics-first-name" required></div>
+        <div style="flex:1;"><label>Last Name</label><input type="text" id="mics-last-name"></div>
+      </div>
+      <label>Email</label>
+      <input type="email" id="mics-email" disabled>
+      <label>Phone</label>
+      <input type="text" id="mics-phone">
+      <label>Address</label>
+      <textarea id="mics-address" rows="2"></textarea>
+      <div class="mics-flex">
+        <div style="flex:1;"><label>City</label><input type="text" id="mics-city"></div>
+        <div style="flex:1;"><label>State</label><input type="text" id="mics-state"></div>
+        <div style="flex:1;"><label>Pincode</label><input type="text" id="mics-pincode"></div>
+      </div>
+      <div class="mics-form-error" id="mics-profile-error"></div>
+      <button type="submit" class="mics-btn mics-btn-navy" style="margin-top:14px;">SAVE CHANGES</button>
+    </form>
+
+    <hr style="margin:24px 0;">
+
+    <h2 style="color:var(--navy);">Change Password</h2>
+    <form id="mics-password-form" class="mics-form">
+      <label>Current Password</label>
+      <input type="password" id="mics-old-password" required>
+      <label>New Password</label>
+      <input type="password" id="mics-new-password" required minlength="6">
+      <label>Confirm New Password</label>
+      <input type="password" id="mics-confirm-password" required minlength="6">
+      <div class="mics-form-error" id="mics-password-error"></div>
+      <button type="submit" class="mics-btn mics-btn-navy" style="margin-top:14px;">CHANGE PASSWORD</button>
+    </form>
+  </div>
+
+  <div class="mics-panel" style="flex:1; min-width:240px;">
+    <h2 style="color:var(--navy); margin-top:0;">Quick Links</h2>
+    <a href="orders.html" class="mics-btn mics-btn-outline" style="width:100%; text-align:center; margin-bottom:10px;">ORDER HISTORY</a>
+    <a href="wishlist.html" class="mics-btn mics-btn-outline" style="width:100%; text-align:center; margin-bottom:10px;">MY WISHLIST</a>
+    <button id="mics-logout-btn" class="mics-btn mics-btn-danger" style="width:100%;">LOGOUT</button>
+  </div>
+
+</div>
+
+<div id="mics-footer-mount"></div>
+
+<script src="js/api.js"></script>
+<script src="js/main.js"></script>
+<script src="js/profile.js"></script>
+</body>
+</html>
