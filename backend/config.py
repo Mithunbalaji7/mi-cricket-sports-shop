@@ -18,17 +18,22 @@ import os
 # ---------------------------------------------------------------------
 # MySQL connection settings
 # ---------------------------------------------------------------------
-DB_HOST = "localhost"
-DB_PORT = 3306
-DB_USER = "root"
-DB_PASSWORD = "root123"
-DB_NAME = "mi_cricket_shop"
+# ---------------------------------------------------------------------
+# MySQL / TiDB Cloud connection settings
+# ---------------------------------------------------------------------
+DB_HOST = os.environ.get("DB_HOST", "localhost")
+DB_PORT = int(os.environ.get("DB_PORT", "3306"))
+DB_USER = os.environ.get("DB_USER", "root")
+DB_PASSWORD = os.environ.get("DB_PASSWORD", "root123")
+DB_NAME = os.environ.get("DB_NAME", "mi_cricket_shop")
+
+
 
 # ---------------------------------------------------------------------
 # Server settings
 # ---------------------------------------------------------------------
 SERVER_HOST = os.environ.get("MICRICKET_HOST", "0.0.0.0")
-SERVER_PORT = int(os.environ.get("MICRICKET_PORT", "8000"))
+SERVER_PORT = int(os.environ.get("PORT", os.environ.get("MICRICKET_PORT", "8000")))
 
 # ---------------------------------------------------------------------
 # Paths
